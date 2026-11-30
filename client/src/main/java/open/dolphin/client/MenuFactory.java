@@ -340,6 +340,9 @@ public class MenuFactory {
     @MenuAction
     public void dumpHeap() { main.sendToChain(GUIConst.ACTION_DUMP_HEAP); }
 
+    @MenuAction
+    public void resetInputContext() { main.sendToChain(GUIConst.ACTION_RESET_INPUT_CONTEXT); }
+
     public void build(JMenuBar menuBar) {
 
         actionMap = MenuActionManager.createActionMap(this);
@@ -541,6 +544,7 @@ public class MenuFactory {
         help.add(createMenuItem("キャッシュを消去", GUIConst.ACTION_CLEAR_CACHE));
         help.add(createMenuItem("キャッシュファイルを消去", GUIConst.ACTION_CLEAR_CACHE_FILE));
         help.add(createMenuItem("ヒープダンプを保存", GUIConst.ACTION_DUMP_HEAP));
+        help.add(createMenuItem("入力コンテキストをリセット", GUIConst.ACTION_RESET_INPUT_CONTEXT));
 
         //
         // この時点で menuBar には既に window メニューが入っている (menuCount = 1 となっている)

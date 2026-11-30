@@ -714,6 +714,11 @@ public class Dolphin implements MainWindow {
         }
     }
 
+    @MenuActionManager.MenuAction
+    public void resetInputContext() {
+        IMEControl.resetInputContext();
+    }
+
     /// DocumentFolder をチェック.
     private void checkDocumentFolder() {
         Path path = Paths.get(ClientContext.getDocumentDirectory());
@@ -782,6 +787,7 @@ public class Dolphin implements MainWindow {
                     GUIConst.ACTION_CLEAR_CACHE,
                     GUIConst.ACTION_CLEAR_CACHE_FILE,
                     GUIConst.ACTION_DUMP_HEAP,
+                    GUIConst.ACTION_RESET_INPUT_CONTEXT,
             };
             mediator.enableMenus(enables);
 

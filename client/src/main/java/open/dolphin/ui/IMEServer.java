@@ -217,7 +217,7 @@ public class IMEServer {
                     msgSend_mainq(current, sel_setSelectedKeyboardInputSource, nsInputSource);
                     LibObjc.release(nsInputSource);
                 }
-                NSApplication.resetFirstResponder();
+                //NSApplication.resetFirstResponder();
             }  //else { IO.println("already selected"); }
         }
     }

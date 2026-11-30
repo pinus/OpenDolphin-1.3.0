@@ -94,6 +94,7 @@ public class GUIConst {
     public static final String ACTION_CLEAR_CACHE = "clearCache";
     public static final String ACTION_CLEAR_CACHE_FILE = "clearCacheFile";
     public static final String ACTION_DUMP_HEAP = "dumpHeap";
+    public static final String ACTION_RESET_INPUT_CONTEXT = "resetInputContext";
 
     // Role
     public static final String ROLE_ADMIN = "admin";

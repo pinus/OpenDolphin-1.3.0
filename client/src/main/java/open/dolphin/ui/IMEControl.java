@@ -27,7 +27,7 @@ import java.util.Objects;
 ///
 /// @author pns
 public class IMEControl {
-    private final Logger logger = LoggerFactory.getLogger(IMEControl.class);
+    private final static Logger logger = LoggerFactory.getLogger(IMEControl.class);
 
     public IMEControl() {
     }
@@ -47,6 +47,12 @@ public class IMEControl {
                 }
             }
         });
+    }
+
+    /// 入力コンテキストを更新
+    public static void resetInputContext() {
+        logger.info("resetInputContext");
+        IMEServer.NSApplication.resetFirstResponder();
     }
 
     void main() {
