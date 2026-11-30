@@ -217,7 +217,57 @@ public class IMEServer {
                     msgSend_mainq(current, sel_setSelectedKeyboardInputSource, nsInputSource);
                     LibObjc.release(nsInputSource);
                 }
+                NSApplication.resetFirstResponder();
             }  //else { IO.println("already selected"); }
+        }
+    }
+
+    /// ----------- NSApplication Related --------------
+    static class NSApplication {
+        static final MemorySegment cls_NSApplication = LibObjc.objc_getClass("NSApplication");
+        static final MemorySegment sel_sharedApplication = LibObjc.sel_registerName("sharedApplication");
+        static final MemorySegment sel_keyWindow = LibObjc.sel_registerName("keyWindow");
+        static final MemorySegment sel_firstResponder = LibObjc.sel_registerName("firstResponder");
+        static final MemorySegment sel_makeFirstResponder = LibObjc.sel_registerName("makeFirstResponder:");
+
+        /// Re-sets current keyWindow.firstResponder after IME switching.
+        static void resetFirstResponder() {
+            try (Arena arena = Arena.ofConfined()) {
+                Receiver receiver = cContext -> {
+                    try {
+                        MemorySegment app = (MemorySegment) LibObjc.mh_objc_msgSend[LibObjc.AAA].invokeExact(
+                                cls_NSApplication,
+                                sel_sharedApplication
+                        );
+                        if (MemorySegment.NULL.equals(app)) { return; }
+
+                        MemorySegment keyWindow = (MemorySegment) LibObjc.mh_objc_msgSend[LibObjc.AAA].invokeExact(
+                                app,
+                                sel_keyWindow
+                        );
+                        if (MemorySegment.NULL.equals(keyWindow)) { return; }
+
+                        MemorySegment firstResponder = (MemorySegment) LibObjc.mh_objc_msgSend[LibObjc.AAA].invokeExact(
+                                keyWindow,
+                                sel_firstResponder
+                        );
+                        if (MemorySegment.NULL.equals(firstResponder)) { return; }
+
+                        LibObjc.mh_objc_msgSend[LibObjc.VAAA].invokeExact(
+                                keyWindow,
+                                sel_makeFirstResponder,
+                                firstResponder
+                        );
+
+                    } catch (Throwable e) {
+                        throw new RuntimeException(e);
+                    }
+                };
+                LibObjc.dispatchSync(MemorySegment.NULL, receiver, arena);
+
+            } catch (Throwable e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
