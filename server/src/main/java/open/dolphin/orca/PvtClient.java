@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Predicate;
 
 /// PvtClient.
 /// ORCA PushApi で受付情報を受け取り，PvtBuilder で PatientVisitModel を作って PvtService に渡す.
@@ -217,6 +218,11 @@ public class PvtClient {
         @Override
         public String getHeaderString(String s) {
             return header;
+        }
+
+        @Override
+        public boolean containsHeaderString(String name, String valueSeparatorRegex, Predicate<String> valuePredicate) {
+            return false;
         }
 
         @Override

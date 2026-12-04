@@ -1,5 +1,5 @@
 [versions]
-jakarta = "10.0.0"
+jakarta = "11.0.0"
 hibernate-orm = "7.4.5.Final"
 resteasy = "7.0.3.Final"
 intellij = "26.1.0"
