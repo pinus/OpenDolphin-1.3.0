@@ -6,10 +6,7 @@ import open.dolphin.impl.psearch.PatientSearchImpl;
 import open.dolphin.impl.pvt.WaitingListImpl;
 import open.dolphin.infomodel.PatientModel;
 import open.dolphin.infomodel.PatientVisitModel;
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedCondition;
@@ -18,7 +15,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.awt.*;
+import javax.swing.*;
+import java.awt.Rectangle;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +59,8 @@ public class OrconMacro {
             driver.manage().timeouts().implicitlyWait(Duration.ofMillis(200));
             wait = new WebDriverWait(driver, Duration.ofSeconds(1));
 
+            startChromeCloseWatcher();
+
             driver.get(panel.getAddressField().getText());
             WebElement user = driver.findElement(By.id("user"));
             WebElement pass = driver.findElement(By.id("pass"));
@@ -78,6 +78,46 @@ public class OrconMacro {
             e.printStackTrace(System.err);
             quit();
         }
+    }
+
+    /**
+     * Chrome が手動で閉じられたかを監視する.
+     */
+    private void startChromeCloseWatcher() {
+        Thread watcher = new Thread(() -> {
+            while (driver != null) {
+                try {
+                    if (driver.getWindowHandles().isEmpty()) {
+                        onChromeClosedManually();
+                        break;
+                    }
+                    Thread.sleep(1000);
+
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    break;
+
+                } catch (WebDriverException ex) {
+                    onChromeClosedManually();
+                    break;
+                }
+            }
+        }, "orcon-chrome-close-watcher");
+
+        watcher.setDaemon(true);
+        watcher.start();
+    }
+
+    /**
+     * Chrome が赤ボタン等で手動終了された時の処理.
+     */
+    private void onChromeClosedManually() {
+        logger.info("Chrome was closed manually");
+
+        SwingUtilities.invokeLater(() -> panel.setLoginState(false));
+
+        driver = null;
+        wait = null;
     }
 
     /**
@@ -216,7 +256,7 @@ public class OrconMacro {
      */
     private void sendPtNumTo(String elementXpath) {
         String ptnum = "";
-        if (WindowHolder.allCharts().size() > 0) {
+        if (!WindowHolder.allCharts().isEmpty()) {
             // チャートが開いていれば, その番号を送る
             ptnum = WindowHolder.allCharts().get(0).getPatient().getPatientId();
         } else {
