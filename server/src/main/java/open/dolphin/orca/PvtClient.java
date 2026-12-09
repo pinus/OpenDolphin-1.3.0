@@ -5,10 +5,10 @@ import jakarta.annotation.PreDestroy;
 import jakarta.annotation.Resource;
 import jakarta.annotation.security.RunAs;
 import jakarta.ejb.DependsOn;
+import jakarta.ejb.EJB;
 import jakarta.ejb.Singleton;
 import jakarta.ejb.Startup;
 import jakarta.enterprise.concurrent.ManagedScheduledExecutorService;
-import jakarta.inject.Inject;
 import jakarta.websocket.CloseReason;
 import jakarta.ws.rs.core.Cookie;
 import jakarta.ws.rs.core.HttpHeaders;
@@ -24,7 +24,6 @@ import open.dolphin.orca.pushapi.SubscriptionEvent;
 import open.dolphin.orca.pushapi.bean.Body;
 import open.dolphin.orca.pushapi.bean.Data;
 import open.dolphin.orca.pushapi.bean.Response;
-import open.dolphin.service.PatientService;
 import open.dolphin.service.PvtService;
 import org.jboss.logging.Logger;
 import org.jboss.resteasy.core.ResteasyContext;
@@ -53,10 +52,8 @@ public class PvtClient {
     private final PushApi pushApi;
     private Response subscriptionRes;
     private final PvtBuilder pvtBuilder;
-    @Inject
+    @EJB
     private PvtService pvtService;
-    @Inject
-    private PatientService patientService;
     @Resource
     private ManagedScheduledExecutorService executor;
     private volatile Instant lastSubscriptionResponseTime;

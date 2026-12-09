@@ -41,6 +41,6 @@ public class PvtEndpoint extends Endpoint {
 
     @Override
     public void onClose(Session session, CloseReason reason) {
-        logger.error("websocket closed: {}", reason.getReasonPhrase());
+        logger.error("websocket closed: {} {}", reason.getCloseCode().getCode(), reason.getReasonPhrase());
     }
 }
