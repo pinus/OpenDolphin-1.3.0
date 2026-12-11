@@ -27,6 +27,8 @@ public class SchemaModel extends KarteEntryBean<SchemaModel> {
     @JdbcTypeCode(SqlTypes.VARBINARY)
     @ColumnTransformer(read = "lo_get(jpegByte)", write = "lo_from_bytea(0, ?)")
     @Column(nullable = false, columnDefinition = "oid")
+    //@JdbcTypeCode(SqlTypes.VARBINARY)
+    //@Column(nullable = false, columnDefinition = "bytea")
     private byte[] jpegByte;
 
     @ManyToOne

@@ -25,6 +25,8 @@ public class StampModel extends InfoModel {
 
     @Column(nullable = false)
     @Lob
+    //@JdbcTypeCode(SqlTypes.VARBINARY)
+    //@Column(nullable = false, columnDefinition = "bytea")
     private byte[] stampBytes;
 
     @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)

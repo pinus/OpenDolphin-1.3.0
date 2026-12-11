@@ -76,6 +76,8 @@ public class PatientModel extends InfoModel {
     private String maritalStatusCodeSys;
 
     @Lob
+    //@JdbcTypeCode(SqlTypes.VARBINARY)
+    //@Column(nullable = false, columnDefinition = "bytea")
     private byte[] jpegPhoto;
 
     private String memo;

@@ -26,6 +26,8 @@ public class HealthInsuranceModel extends InfoModel {
     @JdbcTypeCode(SqlTypes.VARBINARY)
     @ColumnTransformer(read = "lo_get(beanBytes)", write = "lo_from_bytea(0, ?)")
     @Column(nullable = false, columnDefinition = "oid")
+    //@JdbcTypeCode(SqlTypes.VARBINARY)
+    //@Column(nullable = false, columnDefinition = "bytea")
     private byte[] beanBytes;
 
     @ManyToOne

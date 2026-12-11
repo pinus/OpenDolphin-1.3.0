@@ -48,6 +48,8 @@ public abstract class StampTreeBean extends InfoModel {
 
     @Column(nullable = false)
     @Lob
+    //@JdbcTypeCode(SqlTypes.VARBINARY)
+    //@Column(nullable = false, columnDefinition = "bytea")
     private byte[] treeBytes;
 
     // 更新した日
