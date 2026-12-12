@@ -1,5 +1,6 @@
 package open.dolphin.infomodel;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import jakarta.persistence.*;
@@ -36,6 +37,7 @@ public class ModuleModel extends KarteEntryBean<ModuleModel> {
     //@JdbcTypeCode(SqlTypes.VARBINARY)
     //@ColumnTransformer(read = "lo_get(beanBytes)", write = "lo_from_bytea(0, ?)")
     //@Column(nullable = false, columnDefinition = "oid")
+    @JsonIgnore
     @JdbcTypeCode(SqlTypes.VARBINARY)
     @Column(nullable = false, columnDefinition = "bytea")
     private byte[] beanBytes;
