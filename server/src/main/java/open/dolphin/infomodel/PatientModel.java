@@ -5,7 +5,9 @@ import jakarta.persistence.*;
 import open.dolphin.util.DateUtils;
 import open.dolphin.util.ModelUtils;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.search.mapper.pojo.mapping.definition.annotation.GenericField;
+import org.hibernate.type.SqlTypes;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -75,9 +77,9 @@ public class PatientModel extends InfoModel {
     @Transient
     private String maritalStatusCodeSys;
 
-    @Lob
-    //@JdbcTypeCode(SqlTypes.VARBINARY)
-    //@Column(nullable = false, columnDefinition = "bytea")
+    //@Lob
+    @JdbcTypeCode(SqlTypes.VARBINARY)
+    @Column(nullable = false, columnDefinition = "bytea")
     private byte[] jpegPhoto;
 
     private String memo;

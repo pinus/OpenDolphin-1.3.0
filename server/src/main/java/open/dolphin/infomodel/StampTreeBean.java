@@ -1,6 +1,8 @@
 package open.dolphin.infomodel;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
 
@@ -46,10 +48,10 @@ public abstract class StampTreeBean extends InfoModel {
     @Transient
     private String treeXml;
 
-    @Column(nullable = false)
-    @Lob
-    //@JdbcTypeCode(SqlTypes.VARBINARY)
-    //@Column(nullable = false, columnDefinition = "bytea")
+    //@Column(nullable = false)
+    //@Lob
+    @JdbcTypeCode(SqlTypes.VARBINARY)
+    @Column(nullable = false, columnDefinition = "bytea")
     private byte[] treeBytes;
 
     // 更新した日

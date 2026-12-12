@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 /// StampModel.
 /// Field 'model' contains any of BundleMed, BundleDolphin, RegisteredDiagnosisModel, or TextStampModel
@@ -23,10 +25,10 @@ public class StampModel extends InfoModel {
     @Column(nullable = false)
     private String entity;
 
-    @Column(nullable = false)
-    @Lob
-    //@JdbcTypeCode(SqlTypes.VARBINARY)
-    //@Column(nullable = false, columnDefinition = "bytea")
+    //@Column(nullable = false)
+    //@Lob
+    @JdbcTypeCode(SqlTypes.VARBINARY)
+    @Column(nullable = false, columnDefinition = "bytea")
     private byte[] stampBytes;
 
     @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
