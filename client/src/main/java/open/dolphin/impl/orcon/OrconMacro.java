@@ -56,8 +56,8 @@ public class OrconMacro {
             option.addArguments(args);
 
             driver = new ChromeDriver(option);
-            driver.manage().timeouts().implicitlyWait(Duration.ofMillis(200));
-            wait = new WebDriverWait(driver, Duration.ofSeconds(1));
+            driver.manage().timeouts().implicitlyWait(Duration.ofMillis(1000));
+            wait = new WebDriverWait(driver, Duration.ofSeconds(3));
 
             startChromeCloseWatcher();
 
@@ -258,7 +258,7 @@ public class OrconMacro {
         String ptnum = "";
         if (!WindowHolder.allCharts().isEmpty()) {
             // チャートが開いていれば, その番号を送る
-            ptnum = WindowHolder.allCharts().get(0).getPatient().getPatientId();
+            ptnum = WindowHolder.allCharts().getFirst().getPatient().getPatientId();
         } else {
             // チャートが開いていなければ, リストで選択された番号を送る
             int selected = ((Dolphin) context.getContext()).getTabbedPane().getSelectedIndex();
@@ -290,10 +290,28 @@ public class OrconMacro {
      */
     public void sendThrough(CharSequence chord) {
         try {
-            WebElement activeElement = driver.switchTo().activeElement();
-            activeElement.sendKeys(chord);
+            wait.until(driver -> {
+                WebElement activeElement = driver.switchTo().activeElement();
+
+                if (!activeElement.isDisplayed() || !activeElement.isEnabled()) {
+                    logger.warn("activeElement {}, displayed:{}, enableed:{}", activeElement, activeElement.isDisplayed(), activeElement.isEnabled());
+                    return false;
+                }
+
+                try {
+                    activeElement.sendKeys(chord);
+                    //logger.info("sendThrough {}", chord);
+                    return true;
+                } catch (ElementNotInteractableException | StaleElementReferenceException e) {
+                    e.printStackTrace(System.err);
+                    return false;
+                }
+            });
+
+        } catch (TimeoutException ex) {
+            logger.error("activeElement が interactable になりませんでした", ex);
         } catch (RuntimeException ex) {
-            logger.error(ex.getMessage());
+            logger.error(ex.getMessage(), ex);
         }
     }
 
