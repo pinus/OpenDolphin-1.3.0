@@ -9,6 +9,7 @@ import open.dolphin.infomodel.PatientVisitModel;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -156,10 +157,11 @@ public class OrconMacro {
      */
     public void k02ToByomeiToroku() {
         logger.info("病名登録へ移動");
-        StringBuilder sb = new StringBuilder();
-        sb.append(Keys.SHIFT);
-        sb.append(Keys.F7);
-        sendThrough(sb);
+        new Actions(driver)
+                .keyDown(Keys.SHIFT)
+                .sendKeys(Keys.F7)
+                .keyUp(Keys.SHIFT)
+                .perform();
     }
 
     /**
@@ -290,28 +292,10 @@ public class OrconMacro {
      */
     public void sendThrough(CharSequence chord) {
         try {
-            wait.until(driver -> {
-                WebElement activeElement = driver.switchTo().activeElement();
+            new Actions(driver).sendKeys(chord).perform();
 
-                if (!activeElement.isDisplayed() || !activeElement.isEnabled()) {
-                    logger.warn("activeElement {}, displayed:{}, enableed:{}", activeElement, activeElement.isDisplayed(), activeElement.isEnabled());
-                    return false;
-                }
-
-                try {
-                    activeElement.sendKeys(chord);
-                    //logger.info("sendThrough {}", chord);
-                    return true;
-                } catch (ElementNotInteractableException | StaleElementReferenceException e) {
-                    e.printStackTrace(System.err);
-                    return false;
-                }
-            });
-
-        } catch (TimeoutException ex) {
-            logger.error("activeElement が interactable になりませんでした", ex);
         } catch (RuntimeException ex) {
-            logger.error(ex.getMessage(), ex);
+            logger.error("キー送信できませんでした: {}", chord, ex);
         }
     }
 
